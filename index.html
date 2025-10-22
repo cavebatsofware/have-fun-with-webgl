@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>WebGL Runner Game</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                background-color: #1a1a1a;
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    sans-serif;
+            }
+
+            #container {
+                text-align: center;
+                position: relative;
+            }
+
+            canvas {
+                border: 2px solid #444;
+                display: block;
+                margin: 0 auto;
+                background-color: #000;
+            }
+
+            h1 {
+                color: #fff;
+                margin-bottom: 20px;
+            }
+
+            #info {
+                color: #888;
+                margin-top: 20px;
+                font-size: 14px;
+            }
+
+            #game-stats {
+                position: absolute;
+                top: 410px;
+                left: 50%;
+                transform: translateX(-400px);
+                width: 760px;
+                display: flex;
+                justify-content: space-between;
+                padding: 10px 20px;
+                pointer-events: none;
+                font-family: "Courier New", monospace;
+                font-weight: bold;
+                font-size: 18px;
+            }
+
+            #lives {
+                color: #00ff00;
+                text-shadow: 0 0 10px #00ff00;
+            }
+
+            #score {
+                color: #00ddff;
+                text-shadow: 0 0 10px #00ddff;
+            }
+
+            #message-overlay {
+                position: absolute;
+                top: 60px;
+                left: 50%;
+                transform: translateX(-400px);
+                width: 800px;
+                height: 400px;
+                display: none;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                background-color: rgba(0, 0, 0, 0.8);
+                pointer-events: none;
+                z-index: 10;
+            }
+
+            #message-overlay.show {
+                display: flex;
+            }
+
+            #message-text {
+                font-family: "Courier New", monospace;
+                font-weight: bold;
+                font-size: 48px;
+                color: #ff0000;
+                text-shadow:
+                    0 0 20px #ff0000,
+                    0 0 40px #ff0000;
+                margin-bottom: 20px;
+                animation: pulse 1s infinite;
+            }
+
+            #message-subtext {
+                font-family: "Courier New", monospace;
+                font-size: 24px;
+                color: #00ddff;
+                text-shadow: 0 0 10px #00ddff;
+            }
+
+            @keyframes pulse {
+                0%,
+                100% {
+                    opacity: 1;
+                }
+                50% {
+                    opacity: 0.7;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <h1>WebGL Runner</h1>
+            <div id="game-stats">
+                <div id="lives">LIVES: <span id="lives-count">3</span></div>
+                <div id="score">SCORE: <span id="score-count">0</span></div>
+            </div>
+            <div id="message-overlay">
+                <div id="message-text"></div>
+                <div id="message-subtext"></div>
+            </div>
+            <canvas id="canvas" width="800" height="400"></canvas>
+            <div id="info">Press SPACE to jump</div>
+        </div>
+
+        <script type="module">
+            import init from "./pkg/have_fun_with_webgl.js";
+
+            async function run() {
+                await init();
+                console.log("Game initialized!");
+            }
+
+            run().catch(console.error);
+        </script>
+    </body>
+</html>
